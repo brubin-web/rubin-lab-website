@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-02T19:27:04.182Z",
+  "lastUpdated": "2026-12-09T20:22:39.564Z",
   "orcidId": "0000-0001-8684-2417",
   "approved": [
     {
@@ -37,18 +37,6 @@
         "paper": "https://doi.org/10.64898/2026.08.14.744561"
       },
       "preprint": true
-    },
-    {
-      "id": "pub-2026-002",
-      "title": "Plasmids weaponize conjugation to eliminate non-permissive recipients",
-      "authors": "Martinson JNV, Song LCT, Rubin BE",
-      "journal": "bioRxiv",
-      "year": 2026,
-      "doi": "10.64898/2026.02.10.705089",
-      "preprint": true,
-      "links": {
-        "paper": "https://doi.org/10.64898/2026.02.10.705089"
-      }
     },
     {
       "id": "pub-2026-001",
@@ -208,5 +196,10 @@
     }
   ],
   "pending": [],
-  "rejected": []
+  "rejected": [
+    {
+      "doi": "10.64898/2026.02.10.705089",
+      "reason": "Superseded by the published article (10.1093/nar/gkag1043)."
+    }
+  ]
 }
