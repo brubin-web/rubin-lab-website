@@ -28,7 +28,21 @@
                 <nav class="nav" id="nav" aria-label="Main navigation">
                     <ul class="nav-list">
                         <li><a href="/" class="nav-link">Home</a></li>
-                        <li><a href="/research" class="nav-link">Research</a></li>
+                        <li class="nav-item has-dropdown">
+                            <div class="nav-item-row">
+                                <a href="/research" class="nav-link">Research</a>
+                                <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="nav-research-menu" aria-label="Toggle Research submenu">
+                                    <span class="nav-caret"></span>
+                                </button>
+                            </div>
+                            <ul class="nav-dropdown" id="nav-research-menu">
+                                <li><a href="/research#ml" class="nav-dropdown-link">AI-Designed Editing Plasmids</a></li>
+                                <li><a href="/research#editing-tools" class="nav-dropdown-link">Next-Generation Editing Tools</a></li>
+                                <li><a href="/research#gut" class="nav-dropdown-link">Gut Microbiome Editing for Improved Health</a></li>
+                                <li><a href="/research#soil" class="nav-dropdown-link">Soil Microbial Editing</a></li>
+                                <li><a href="/research#biodegradation" class="nav-dropdown-link">Biodegradation &amp; Production Microbiomes</a></li>
+                            </ul>
+                        </li>
                         <li><a href="/people" class="nav-link">People</a></li>
                         <li><a href="/publications" class="nav-link active" aria-current="page">Publications</a></li>
                         <li><a href="/news" class="nav-link">News</a></li>
