@@ -14,9 +14,22 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 
+// A link may include `children` to render a dropdown submenu. The Research
+// children must match the section ids and headings in research.html.
 const navLinks = [
     { label: 'Home', href: '/', slug: 'index' },
-    { label: 'Research', href: '/research', slug: 'research' },
+    {
+        label: 'Research',
+        href: '/research',
+        slug: 'research',
+        children: [
+            { label: 'AI-Designed Editing Plasmids', href: '/research#ml' },
+            { label: 'Next-Generation Editing Tools', href: '/research#editing-tools' },
+            { label: 'Gut Microbiome Editing for Improved Health', href: '/research#gut' },
+            { label: 'Soil Microbial Editing', href: '/research#soil' },
+            { label: 'Biodegradation &amp; Production Microbiomes', href: '/research#biodegradation' }
+        ]
+    },
     { label: 'People', href: '/people', slug: 'people' },
     { label: 'Publications', href: '/publications', slug: 'publications' },
     { label: 'News', href: '/news', slug: 'news' },
@@ -40,7 +53,26 @@ function headerHTML(slug) {
     const items = navLinks.map((l) => {
         const active = l.slug === slug ? ' active' : '';
         const current = l.slug === slug ? ' aria-current="page"' : '';
-        return `                        <li><a href="${l.href}" class="nav-link${active}"${current}>${l.label}</a></li>`;
+        const link = `<a href="${l.href}" class="nav-link${active}"${current}>${l.label}</a>`;
+        if (!l.children) {
+            return `                        <li>${link}</li>`;
+        }
+
+        const menuId = `nav-${l.slug}-menu`;
+        const children = l.children.map((c) =>
+            `                                <li><a href="${c.href}" class="nav-dropdown-link">${c.label}</a></li>`
+        ).join('\n');
+        return `                        <li class="nav-item has-dropdown">
+                            <div class="nav-item-row">
+                                ${link}
+                                <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-controls="${menuId}" aria-label="Toggle ${l.label} submenu">
+                                    <span class="nav-caret"></span>
+                                </button>
+                            </div>
+                            <ul class="nav-dropdown" id="${menuId}">
+${children}
+                            </ul>
+                        </li>`;
     }).join('\n');
 
     return `        <div class="container">
